@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dimple Alico | Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Allura&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL SETTINGS */
+
+:root {
+    --purple: #a855f7;
+    --light-purple: #c084fc;
+    --soft-purple: #e9d5ff;
+    --bg: #000000;
+    --card: #100b16;
+    --white: #ffffff;
+    --gray: #c5b8c1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000000;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,.95);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(168,85,247,.2);
+}
+
+.logo {
+    color: var(--light-purple);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--purple);
+    text-shadow: 0 0 10px var(--purple);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 110px 9% 80px;
+    min-height: 100vh;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--purple);
+    text-shadow: 0 0 15px rgba(168,85,247,.5);
+}
+
+/* HOME SECTION */
+
+#home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding-top: 130px;
+}
+
+.home-content {
+    max-width: 600px;
+}
+
+.home-content h3 {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gray);
+}
+
+.home-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin: 10px 0;
+    color: var(--light-purple);
+    text-shadow: 0 0 20px rgba(168,85,247,.4);
+}
+
+/* HANDWRITING ANIMATION WITHOUT PURPLE LINE */
+
+.handwriting {
+    display: block;
+    font-family: 'Allura', cursive;
+    font-size: clamp(38px, 6vw, 65px);
+    color: var(--purple);
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: none;
+    width: 0;
+    animation: typing 4s steps(32, end) forwards;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.home-content h2 {
+    font-size: 20px;
+    color: var(--soft-purple);
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.home-content p {
+    color: var(--gray);
+    line-height: 1.9;
+    margin: 20px 0 30px;
+    font-size: 14px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--purple);
+    color: #fff;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 0 18px rgba(168,85,247,.4);
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px var(--purple);
+}
+
+/* PROFILE IMAGE */
+
+.home-image {
+    width: 320px;
+    height: 320px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 5px solid var(--purple);
+    overflow: hidden;
+    box-shadow: 0 0 25px var(--purple),
+                0 0 60px rgba(168,85,247,.25);
+}
+
+.home-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ABOUT ME */
+
+#about {
+    background: #000000;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content > p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.about-card {
+    background: var(--card);
+    padding: 23px;
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 15px;
+    text-align: left;
+    transition: .3s;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+    box-shadow: 0 0 18px rgba(168,85,247,.2);
+}
+
+.about-card h3 {
+    color: var(--light-purple);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.about-card p {
+    color: var(--gray);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.8;
+}
+
+/* SKILLS */
+
+#skills {
+    background: #000000;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 13px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(168,85,247,.2);
+}
+
+.skill-card h3 {
+    color: var(--light-purple);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+/* FEATURED PROJECTS */
+
+#projects {
+    background: #000000;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+    align-items: start;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(168,85,247,.2);
+}
+
+.project-image {
+    height: 165px;
+    overflow: hidden;
+    background: #1a1022;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    color: var(--light-purple);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.project-info > p {
+    color: var(--gray);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* INDEPENDENT PROJECT DETAILS */
+
+.project-details {
+    border-top: 1px solid rgba(168,85,247,.2);
+    margin-top: 15px;
+    padding-top: 12px;
+}
+
+.project-details summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-details summary::after {
+    content: "＋";
+    float: right;
+}
+
+.project-details[open] summary::after {
+    content: "－";
+}
+
+.project-details .details-content {
+    padding-top: 15px;
+}
+
+.details-content p {
+    color: var(--gray);
+    margin-bottom: 10px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.details-content strong {
+    color: var(--light-purple);
+}
+
+/* CONTACT */
+
+#contact {
+    background: #000000;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+}
+
+.contact-container p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.contact-links a {
+    padding: 10px 20px;
+    border: 1px solid var(--purple);
+    border-radius: 25px;
+    color: var(--light-purple);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.contact-links a:hover {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 0 15px var(--purple);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(168,85,247,.2);
+    color: var(--gray);
+    font-size: 11px;
+    background: #000000;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    #home {
+        gap: 25px;
+    }
+
+    .home-image {
+        width: 250px;
+        height: 250px;
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    section {
+        padding: 120px 6% 65px;
+    }
+
+    #home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .home-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .home-content h1 {
+        font-size: 38px;
+    }
+
+    .handwriting {
+        font-size: 36px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        animation: none;
+        width: 100%;
+        border-right: none;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+
+    .contact-container {
+        padding: 25px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <a href="#home" class="logo">DIMPLE</a>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT ME</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+</header>
+
+<!-- HOME SECTION -->
+
+<section id="home">
+
+    <div class="home-content">
+
+        <h3>Hi, I'm</h3>
+
+        <h1 class="handwriting">Dimple Alico</h1>
+
+        <h2>Computer Science Student</h2>
+
+        <p>
+            Welcome to my personal portfolio! I am a first-year
+            Bachelor of Science in Computer Science student who
+            enjoys exploring technology, learning new skills,
+            and discovering how programming can solve real-world
+            problems. This website showcases my background,
+            skills, and projects.
+        </p>
+
+        <a href="#projects" class="btn">
+            Explore My Projects
+        </a>
+
+    </div>
+
+    <div class="home-image">
+        <img src="data:image/webp;base64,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"
+           
+             alt="My Profile Picture">
+    </div>
+
+</section>
+
+<!-- ABOUT ME SECTION -->
+
+<section id="about">
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="about-content">
+
+        <p>
+            Hello! I am Dimple, a first-year Bachelor of Science in Computer Science student. I am a hardworking and curious person who loves learning new things and improving my skills.
+
+I am passionate about programming, technology, and web development. In my free time, I enjoy dancing, watching dramas and movies, and drawing. These hobbies allow me to express my creativity and enjoy life.
+
+My family inspires me to work hard and pursue my dreams. I believe that every challenge is an opportunity to learn, grow, and become a better version of myself.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Basic webpage structure and elements</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Styling and designing web pages</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>C++ Programming</h3>
+            <p>Basic programming and problem-solving</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Microsoft Word</h3>
+            <p>Document creation and formatting</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Microsoft PowerPoint</h3>
+            <p>Presentation design and preparation</p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Graphic Design</h3>
+            <p>Creative layouts and visual designs</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">
+        Featured <span>Projects</span>
+    </h2>
+
+    <div class="projects-container">
+
+        <!-- PROJECT 1: STUDENT TASK ORGANIZER -->
+
+        <div class="project-card">
+
+            <div class="project-image">
+                <img src="https://public-files.gumroad.com/tfvipiifdxp9xd09bo7fkaz8xbk3?utm_source"
+                     alt="Student Task Organizer">
+            </div>
+
+            <div class="project-info">
+
+                <h3>Student Task Organizer</h3>
+
+                <p>
+                    A digital planner designed to help students
+                    organize their assignments, deadlines,
+                    and daily school activities.
+                </p>
+
+                <details class="project-details">
+
+                    <summary>View Project Details</summary>
+
+                    <div class="details-content">
+
+                        <p>
+                            <strong>Title:</strong>
+                            Student Task Organizer
+                        </p>
+
+                        <p>
+                            <strong>Short Description:</strong>
+                            A student-friendly organizer concept
+                            that provides a simple way to manage
+                            academic tasks and keep track of
+                            important school deadlines.
+                        </p>
+
+                        <p>
+                            <strong>Tools Used:</strong>
+                            HTML, CSS, and JavaScript
+                        </p>
+
+                        <p>
+                            <strong>My Contribution:</strong>
+                            I planned the website layout,
+                            designed the interface, and
+                            developed its sections to make
+                            task organization easier for students.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- PROJECT 2: PERSONAL DIGITAL JOURNAL -->
+
+        <div class="project-card">
+
+            <div class="project-image">
+                <img src="https://pub-c7b9334e46cc4ab28468dfcbadf08c9b.r2.dev/2023/11/F264E374-8BFF-4D9D-8D40-F14474DD5C73-950x950.jpg?utm_source"
+                     alt="Personal Digital Journal">
+            </div>
+
+            <div class="project-info">
+
+                <h3>Personal Digital Journal</h3>
+
+                <p>
+                    A digital space where users can write
+                    their daily thoughts, save memories,
+                    and express their feelings.
+                </p>
+
+                <details class="project-details">
+
+                    <summary>View Project Details</summary>
+
+                    <div class="details-content">
+
+                        <p>
+                            <strong>Title:</strong>
+                            Personal Digital Journal
+                        </p>
+
+                        <p>
+                            <strong>Short Description:</strong>
+                            A personal journaling website concept
+                            that allows users to organize their
+                            reflections, daily experiences,
+                            and memorable moments.
+                        </p>
+
+                        <p>
+                            <strong>Tools Used:</strong>
+                            HTML, CSS, and JavaScript
+                        </p>
+
+                        <p>
+                            <strong>My Contribution:</strong>
+                            I designed the journal interface,
+                            arranged the content sections,
+                            and created a simple and organized
+                            digital journaling experience.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </div>
+
+        <!-- PROJECT 3: DISASTER PREPAREDNESS GUIDE -->
+
+        <div class="project-card">
+
+            <div class="project-image">
+                <img src="https://www.goodleap.com/_next/image?q=100&url=https:%2F%2Fimages.ctfassets.net%2Fj39wpnm47qn9%2F5IyAT5JvBzUEgIWHQPuBBH%2F209993b05a3fd16be5edbb8aa9975ebf%2FEmergencyPreparednessChecklist_Blog.webp&w=1920&utm_source"
+                     alt="Disaster Preparedness Guide">
+            </div>
+
+            <div class="project-info">
+
+                <h3>Disaster Preparedness Guide</h3>
+
+                <p>
+                    An educational website that shares
+                    important safety reminders and
+                    emergency preparedness information.
+                </p>
+
+                <details class="project-details">
+
+                    <summary>View Project Details</summary>
+
+                    <div class="details-content">
+
+                        <p>
+                            <strong>Title:</strong>
+                            Disaster Preparedness Guide
+                        </p>
+
+                        <p>
+                            <strong>Short Description:</strong>
+                            An informative website that helps
+                            people understand basic safety
+                            preparations before, during,
+                            and after disasters.
+                        </p>
+
+                        <p>
+                            <strong>Tools Used:</strong>
+                            HTML and CSS
+                        </p>
+
+                        <p>
+                            <strong>My Contribution:</strong>
+                            I organized the educational content,
+                            designed the website layout,
+                            and presented useful disaster
+                            preparedness information in
+                            a clear and understandable way.
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <div class="contact-container">
+
+        <p>
+            Thank you for visiting my personal portfolio!
+            If you would like to connect with me, feel free
+            to reach out through my contact information below.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:alicodimpleww@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/yourusername"
+               target="_blank">
+                GitHub
+            </a>
+
+            <a href="https://facebook.com/yourusername"
+               target="_blank">
+                Facebook
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026
+        <span>Dimple Alico</span>.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
